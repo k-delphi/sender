@@ -1,0 +1,41 @@
+// api/email_sender.proto
+syntax = "proto3";
+
+package emailsender;
+
+option go_package = "./api";
+
+service EmailSenderService {
+  rpc SendEmail(SendEmailRequest) returns (SendEmailResponse);
+}
+
+message Recipient {
+  string name = 1;
+  string email = 2;
+  string info = 3;
+}
+
+message SMTPConfig {
+  string host = 1;
+  int32 port = 2;
+  string username = 3;
+  string password = 4;
+  string from_name = 5;
+  int32 daily_limit = 6;
+}
+
+message SendEmailRequest {
+  SMTPConfig smtp_config = 1;
+  string subject = 2;
+  string html_content = 3;
+  string template_id = 4;
+  map<string, string> template_data = 5;
+  repeated Recipient recipients = 6;
+}
+
+message SendEmailResponse {
+  bool success = 1;
+  string message = 2;
+  int32 sent_count = 3;
+  int32 failed_count = 4;
+}

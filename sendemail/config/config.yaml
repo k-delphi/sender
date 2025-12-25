@@ -1,0 +1,49 @@
+# config/config.yaml
+app:
+  name: "邮件批量发送工具"
+  version: "1.0.0"
+
+smtp:
+  servers:
+    # - host: "smtp.gmail.com"
+    #   port: 587
+    #   username: "kmorsun@gmail.com"
+    #   password: "gcx20060525"
+    #   from_name: "招新团队"
+    #   daily_limit: 500
+    # - host: "smtp.163.com"
+    #   port: 25
+    #   username: "your-email2@163.com"
+    #   password: "your-password2"
+    #   from_name: "招新团队"
+    #   daily_limit: 300
+    - host: "smtp.qq.com"
+      port: 465
+      username: "1729091569@qq.com"
+      password: "ktzvvmmmptqkdjci"
+      from_name: "软件工作室"
+      daily_limit: 500
+lark:
+  apps:
+    - app_id: "cli_a9c10d35a9f85cc5"
+      app_secret: "KsjKk2eodK6n6N29RgeM6ecEZos3eZY8"
+
+worker:
+  pool_size: 3
+  batch_size: 10
+  retry_times: 1
+  delay_seconds: 5
+
+email:
+  subject: "诚邀您加入我们的团队"
+  template: "templates/invitation.html"
+
+# 新增模板配置
+templates:
+  default_id: "1"
+  storage_path: "templates/"
+  mappings:
+    "1": "templates/invitation.html"
+    "2": "templates/enhanced_invitation.html"
+    "3": "templates/test.html"
+    "4": "templates/invite.html"

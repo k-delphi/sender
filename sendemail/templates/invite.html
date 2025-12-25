@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Subject}}</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 650px; /* 稍微增加最大宽度 */
+            width: 95%; /* 增加宽度百分比 */
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 30px auto; /* 更好的居中方式 */
+        }
+        .header {
+            background: linear-gradient(135deg, #2196f3 0%, #0d47a1 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 30px;
+            position: relative;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        .event-date {
+            font-size: 18px;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .content h2 {
+            color: #2196f3;
+            margin-top: 0;
+            border-bottom: 2px solid #bbdefb;
+            padding-bottom: 10px;
+        }
+        .highlight {
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .info {
+            background-color: #f5f5f5;
+            border: 1px dashed #ccc;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px 15px;
+            margin: 20px 0;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #2196f3;
+        }
+        .signature {
+            margin-top: 30px;
+            text-align: right;
+            font-style: italic;
+            color: #666;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #666;
+            font-size: 14px;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #2196f3 0%, #0d47a1 100%);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            margin: 10px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        .qr-code {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .qr-code img {
+            max-width: 150px;
+            border: 10px solid white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .attachment-list {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            border-radius: 0 5px 5px 0;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .attachment-item {
+            margin: 8px 0;
+            padding: 5px;
+            border-bottom: 1px solid #bbdefb;
+        }
+        .attachment-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* 响应式优化 */
+        @media (max-width: 600px) {
+            .container {
+                width: 98%;
+                margin: 10px auto;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{.HeaderTitle}}</h1>
+            <div class="event-date">{{.EventDate}}</div>
+        </div>
+        
+        <div class="content">
+            <h2>亲爱的 {{.Name}}：</h2>
+            
+            <p>{{.Greeting}}</p>
+            
+            <div class="highlight">
+                <p>{{.MainMessage}}</p>
+            </div>
+            
+            {{if .Details}}
+            <p>{{.Details}}</p>
+            {{end}}
+            
+            <div class="details-grid">
+                {{if .EventDate}}
+                <div class="detail-label">活动时间：</div>
+                <div>{{.EventDate}}</div>
+                {{end}}
+                {{if .EventLocation}}
+                <div class="detail-label">活动地点：</div>
+                <div>{{.EventLocation}}</div>
+                {{end}}
+                {{if .ContactInfo}}
+                <div class="detail-label">联系方式：</div>
+                <div>{{.ContactInfo}}</div>
+                {{end}}
+            </div>
+            
+            {{if .ActionText}}
+            <p>{{.ActionText}}</p>
+            {{end}}
+            
+            {{if .ActionCode}}
+            <p style="text-align: center; font-size: 24px; font-weight: bold; color: #2196f3;">{{.ActionCode}}</p>
+            {{end}}
+            
+            {{if .QRCode}}
+            <div class="qr-code">
+                <img src="{{.QRCode}}" alt="活动二维码">
+            </div>
+            {{end}}
+            
+            {{if .Info}}
+            <div class="info">
+                <strong>备注信息：</strong>{{.Info}}
+            </div>
+            {{end}}
+            
+            <!-- 内嵌图片处理 -->
+            {{if .InlineImages}}
+            {{range .InlineImages}}
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="cid:{{.CID}}" alt="{{.Filename}}" style="max-width: 100%; height: auto; border-radius: 10px;" />
+            </div>
+            {{end}}
+            {{end}}
+            
+            {{if .Attachments}}
+            <div class="attachment-list">
+                <h3>相关附件：</h3>
+                {{range .Attachments}}
+                <div class="attachment-item">
+                    <strong>📄 {{.Filename}}</strong><br>
+                    <small>类型：{{.ContentType}}</small>
+                </div>
+                {{end}}
+            </div>
+            {{end}}
+            
+            <p>{{.Closing}}</p>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                {{if .ActionURL}}
+                <a href="{{.ActionURL}}" class="btn">{{.ButtonText}}</a>
+                {{end}}
+            </div>
+            
+            <div class="signature">
+                <p>此致<br>
+                {{.Sender}}</p>
+                {{if .ReplyTo}}
+                <p>回复至：<a href="mailto:{{.ReplyTo.Email}}">{{.ReplyTo.Name}}</a></p>
+                {{end}}
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>{{.Footer}}</p>
+            {{if .DynamicData}}
+            <div>
+                <h4>活动详情：</h4>
+                <ul style="text-align: left;">
+                {{range $key, $value := .DynamicData}}
+                    <li><strong>{{$key}}:</strong> {{$value}}</li>
+                {{end}}
+                </ul>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Subject}}</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: normal;
+        }
+        .content {
+            padding: 30px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .content h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .highlight {
+            background-color: #e3f2fd;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .info {
+            background-color: #f8f9fa;
+            border: 1px dashed #ccc;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .signature {
+            margin-top: 30px;
+            text-align: right;
+            font-style: italic;
+            color: #666;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #666;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{.HeaderTitle}}</h1>
+        </div>
+        
+        <div class="content">
+            <h2>亲爱的 {{.Name}}：</h2>
+            
+            <p>{{.Greeting}}</p>
+            
+            <div class="highlight">
+                <p>{{.MainMessage}}</p>
+            </div>
+            
+            {{if .Details}}
+            <p>{{.Details}}</p>
+            {{end}}
+            
+            {{if .ActionText}}
+            <p>{{.ActionText}}</p>
+            {{end}}
+            
+            {{if .ActionCode}}
+            <p>{{.ActionCode}}</p>
+            {{end}}
+            
+            {{if .Info}}
+            <div class="info">
+                <strong>备注信息：</strong>{{.Info}}
+            </div>
+            {{end}}
+            
+            {{if .ImageUrl}}
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="{{.ImageUrl}}" alt="相关图片" style="max-width: 100%; height: auto;" />
+            </div>
+            {{end}}
+            
+            <p>{{.Closing}}</p>
+            
+            <div class="signature">
+                <p>此致<br>
+                {{.Sender}}</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>{{.Footer}}</p>
+        </div>
+    </div>
+</body>
+</html>

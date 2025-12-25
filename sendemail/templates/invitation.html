@@ -1,0 +1,109 @@
+<!-- templates/invitation.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>欢迎加入我们的团队</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: normal;
+        }
+        .content {
+            padding: 30px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .content h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .highlight {
+            background-color: #e3f2fd;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .info {
+            background-color: #f8f9fa;
+            border: 1px dashed #ccc;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .signature {
+            margin-top: 30px;
+            text-align: right;
+            font-style: italic;
+            color: #666;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 恭喜您加入软件工作室</h1>
+        </div>
+        
+        <div class="content">
+            <h2>亲爱的 {{.Name}}：</h2>
+            
+            <p>欢迎你加入软件工作室！</p>
+            
+            <div class="highlight">
+                <p>感谢你愿意选择软件工作室，我们十分欢迎你的到来！</p>
+
+            </div>
+            <p>希望你能在以后的时间里，认真对待工作室的学习任务亦或是项目开发。</p>
+            <p>相信勤奋认真的你可以在工作室中学习到丰富的知识!</p>
+            <p>添加25软件工作室qq群：161150871</p>
+            <p>入群密码：15122</p>
+            {{if .Info}}
+            <div class="info">
+                <strong>备注信息：</strong>{{.Info}}
+            </div>
+            {{end}}
+            
+            <p>期待与你携手遨游知识的海洋！</p>
+            
+            <div class="signature">
+                <p>此致<br>
+                软件工作室</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>期待与您共同成长，创造无限可能！</p>
+        </div>
+    </div>
+</body>
+</html>
